@@ -1,0 +1,39 @@
+/* Center the whole search module */
+.search-bar{
+  width: 20%;
+  margin: 16px 100px 16px 450px;
+  display: flex;
+  justify-content: center;       /* <-- centers horizontally */
+  align-items: center;
+}
+
+/* The form itself stays compact and centered */
+.search-form{
+  width: min(760px, 92%);        /* <-- max width; responsive */
+  margin: 0 auto;                /* <-- ensures centering in any parent */
+  display:flex; align-items:center; gap:0;
+  border:1px solid var(--border); border-radius: 999px;
+  background: var(--surface); overflow:hidden; box-shadow: var(--shadow);
+}
+
+.search-input{
+  flex:1; border: 1px solid #e3e8ff; border-radius: 10px; background:transparent; padding: .8rem 1rem;
+}
+.search-input:focus{ outline:none; box-shadow:none; }
+
+/* Buttons */
+.search-button{
+  composes: btn-primary;
+  border-radius: 10px; border:0;
+  padding:.8rem 1.1rem;
+}
+.clear-btn{ composes: btn-ghost; border-radius:0; }
+
+/* If there is a visible label like "Search recipes..." above the input, hide it visually only */
+.search-bar > label{
+  position: absolute !important;
+  width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+@media (max-width:760px){ .search-form{ border-radius:12px; } }

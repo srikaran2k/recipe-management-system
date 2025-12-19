@@ -1,0 +1,145 @@
+.featured-slideshow{ padding: 28px 0 6px; }
+.slideshow-container{
+  position:relative; overflow:hidden; border-radius: var(--radius);
+  border:1px solid var(--border); width:min(1160px,92%); margin-inline:auto;
+  background:#fff;
+}
+
+.slide{
+  width:100%;
+  display:grid; /*grid-template-columns: 1.1fr .9fr;*/
+  gap:24px; padding-top:22px;padding-bottom : 22px; padding-left: 60px;padding-right: 60px; align-items:center;
+}
+
+.slide-content h2{ color:#111827; text-align:center}
+.slide-content p{ color:var(--muted); margin:.5rem 0 1rem; text-align: center; }
+.slide-content h4{color:#111827; text-align:center}
+.culture-tag{ composes: badge; text-align: center; }
+
+.slide-visual{
+  width:100%;
+  aspect-ratio: 16/9;
+  border-radius: 10px;
+  border:1px solid var(--border);
+  background: #F3F6FF;          /* soft light-blue placeholder */
+  display:grid; place-items:center; color:#9CA3AF; font-weight:600;
+  overflow:hidden;
+}
+
+.slide-visual img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+.carousel-btn{
+  position:absolute; top:50%; transform: translateY(-50%);
+  width:42px; height:42px; border-radius:10px; background:#fff;
+  border:1px solid var(--border);
+}
+.carousel-btn:hover{ background:#F9FAFB; }
+.carousel-btn.left{ left:12px; } .carousel-btn.right{ right:12px; }
+
+.carousel-dots{
+  position:absolute; bottom:12px; left:50%; transform:translateX(-50%);
+  display:flex; gap:6px;
+}
+.carousel-dots span{
+  width:8px; height:8px; border-radius:50%;
+  background:#E5E7EB;
+}
+.carousel-dots span.active{ background:#4F46E5; }
+
+@media (max-width: 900px){
+  .slide{ grid-template-columns: 1fr; gap:16px; }
+}
+
+/* ===== Fix slideshow arrows placement (safe, CSS-only) ===== */
+.slideshow-container{ position: relative; }
+
+/* Normalize any arrow button inside the slideshow */
+.slideshow-container .carousel-btn,
+.slideshow-container .prev,
+.slideshow-container .next,
+.slideshow-container button[aria-label*="prev"],
+.slideshow-container button[aria-label*="next"]{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 16px rgba(2,6,23,.10);
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+
+/* Left arrow */
+.slideshow-container .carousel-btn.left,
+.slideshow-container .prev,
+.slideshow-container button[aria-label*="prev"]{
+  left: 14px !important;
+  right: auto !important;
+}
+
+/* Right arrow */
+.slideshow-container .carousel-btn.right,
+.slideshow-container .next,
+.slideshow-container button[aria-label*="next"]{
+  right: 14px !important;
+  left: auto !important;
+}
+
+/* Fallback: if both arrows share the same class and are siblings,
+   put the second one on the right. */
+.slideshow-container .carousel-btn + .carousel-btn{
+  right: 14px !important;
+  left: auto !important;
+}
+
+/* Touch-friendly size on small screens */
+@media (max-width: 600px){
+  .slideshow-container .carousel-btn,
+  .slideshow-container .prev,
+  .slideshow-container .next,
+  .slideshow-container button[aria-label*="prev"],
+  .slideshow-container button[aria-label*="next"]{
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+}
+
+/* ===== Slideshow arrows placement (robust selectors) ===== */
+.slideshow-container{ position: relative; }
+
+.slideshow-container .carousel-btn,
+.slideshow-container .prev,
+.slideshow-container .next,
+.slideshow-container button[aria-label*="prev"],
+.slideshow-container button[aria-label*="next"]{
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:44px; height:44px; border-radius:12px; background:#fff;
+  border:1px solid var(--border); box-shadow:0 6px 16px rgba(2,6,23,.10);
+  display:grid; place-items:center; z-index:5;
+}
+
+.slideshow-container .carousel-btn.left,
+.slideshow-container .prev,
+.slideshow-container button[aria-label*="prev"]{ left:14px !important; right:auto !important; }
+
+.slideshow-container .carousel-btn.right,
+.slideshow-container .next,
+.slideshow-container button[aria-label*="next"]{ right:14px !important; left:auto !important; }
+
+/* If both arrows share the same class, put the second one on the right */
+.slideshow-container .carousel-btn + .carousel-btn{ right:14px !important; left:auto !important; }
+
+@media (max-width: 600px){
+  .slideshow-container .carousel-btn,
+  .slideshow-container .prev,
+  .slideshow-container .next,
+  .slideshow-container button[aria-label*="prev"],
+  .slideshow-container button[aria-label*="next"]{
+    width:38px; height:38px; border-radius:10px;
+  }
+}

@@ -1,0 +1,95 @@
+/* ===== Shared Auth Page Layout ===== */
+.auth-page{
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F2F6FF 0%, #F8FAFF 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 16px 56px;
+}
+
+.auth-card{
+  width: min(640px, 92%);
+  background: #fff;
+  border: 1px solid #E3E8FF;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(15,23,42,.08);
+  padding: 22px 18px 18px;
+}
+
+/* Title */
+.auth-title{
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  text-align: center;
+  margin: 4px 0 18px;
+}
+
+/* Grid alignment for label / input */
+.auth-form{
+  display: grid;
+  grid-template-columns: 160px 1fr;   /* label | input */
+  column-gap: 16px;
+  row-gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+/* Let plain labels/inputs align even if they’re direct children */
+.auth-form > label{ color:#111827; font-weight:700; }
+.auth-form > input{
+  width: 100%;
+  background: #fff;
+  border: 1px solid #E3E8FF;
+  border-radius: 10px;
+  padding: .7rem .85rem;
+}
+
+/* Button row */
+.auth-actions{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-top: 6px;
+}
+
+.btn-l{
+  border-radius:10px;
+  padding:.6rem 1rem;
+  font-weight:700;
+  border:1px solid #E3E8FF;
+  background:#fff;
+  color:#111827;
+  cursor:pointer;
+}
+.btn-l:hover{ background:#1d8eff; }
+.btn-l-primary{
+  background: linear-gradient(180deg, #4F46E5, #4338CA);
+  color:#fff;
+  border-color: transparent;
+}
+.btn-l-primary:hover{ filter: brightness(1.05); }
+
+/* Footnote (links under the form) */
+.auth-footnote{
+  margin-top: 8px;
+  text-align: center;
+  color:#374151;
+}
+.auth-footnote a{
+  color:#4F46E5;
+  font-weight: 700;
+  text-decoration: none;
+}
+.auth-footnote a:hover{ text-decoration: underline; }
+
+/* Small screens: slightly tighter label column */
+@media (max-width: 520px){
+  .auth-form{ grid-template-columns: 130px 1fr; }
+}
+.auth-error {
+  color: #e53e3e;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,9 @@
+.recipe-list{
+  width:min(1160px, 92%); margin: 20px auto 60px;
+  display:grid; gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.recipe-list-loading, .recipe-list-empty{
+  text-align:center; color:var(--muted); padding: 2.2rem 1rem;
+}
+@media (max-width:760px){ .recipe-list{ grid-template-columns: 1fr; } }

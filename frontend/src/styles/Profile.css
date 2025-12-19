@@ -1,0 +1,37 @@
+.profile-page{
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F2F6FF 0%, #F8FAFF 100%);
+  padding: 24px 0 56px;
+}
+.profile-page .container{ width:min(720px, 92%); margin-inline:auto; }
+
+.profile-card{
+  background:#fff; border:1px solid #E3E8FF; border-radius:14px;
+  box-shadow: 0 6px 24px rgba(15,23,42,.08);
+  padding: 22px 18px 18px;
+}
+
+.page-title{
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 800; letter-spacing: -.02em; text-align: center;
+  margin: 4px 0 18px;
+}
+
+/* two-column aligned grid */
+.profile-grid{
+  display:grid; grid-template-columns: 170px 1fr;
+  column-gap:16px; row-gap:10px; align-items:center;
+  margin: 6px 0 16px;
+}
+.profile-grid .label{ color:#6B7280; font-weight:600; }
+.profile-grid .value{ color:#111827; font-weight:700; }
+
+.profile-actions{
+  display:flex; justify-content:center; margin-top: 8px;
+}
+.btn{
+  border-radius:10px; padding:.55rem .9rem; font-weight:700;
+  border:1px solid #E3E8FF; background:#fff; color:#111827; cursor:pointer;
+}
+.btn:hover{ background:#F9FAFB; }
+.btn-ghost{ background:#fff; }

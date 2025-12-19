@@ -1,0 +1,24 @@
+.filter-bar{
+  width:min(1160px,92%); margin: 12px auto 0; padding: 16px;
+  background:#fff; border:1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display:grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.filter-section h3{ margin:0 0 .4rem; font-size:.95rem; color:#374151; }
+.spice-buttons{ display:flex; gap:.5rem; flex-wrap:wrap; }
+
+.spice-btn{
+  border:1px solid var(--border); background:#fff; color:#111827;
+  padding:.45rem .75rem; border-radius:999px; font-weight:600; font-size:.9rem;
+}
+.spice-btn:hover{ background:#F9FAFB; }
+.spice-btn.active{ background:#4F46E5; color:#fff; border-color:#4F46E5; }
+
+.apply-filter-btn{
+  composes: btn-primary; grid-column: 3 / 4; justify-self:end;
+}
+@media (max-width:900px){
+  .filter-bar{ grid-template-columns: 1fr; }
+  .apply-filter-btn{ grid-column: 1 / -1; justify-self:stretch; }
+}

@@ -1,0 +1,101 @@
+/* ===== Recipe Detail – clean alignment & readable typography ===== */
+
+.recipe-detail{
+  width: min(1000px, 92%);
+  margin: 20px auto 70px;      /* centered page */
+}
+.recipe-detail h2{
+  text-align: center;
+}
+
+/* Title */
+.recipe-detail h1{
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin: .25rem 0 .35rem;
+  text-align: center;
+}
+
+/* Favorite button centered under the title */
+.favorite-toggle{
+  display: inline-flex;
+  margin: .5rem auto 0;
+}
+
+/* Meta grid: labels left, values right */
+.meta-grid{
+  display:grid;
+  grid-template-columns: 160px 1fr;
+  column-gap: 16px;
+  row-gap: 6px;
+  align-items:center;
+  margin: 10px 0 14px;
+}
+.meta-grid > *:nth-child(odd){
+  color:#6B7280;
+  font-weight:600;
+}
+.meta-grid > *:nth-child(even){
+  color:#111827;
+  font-weight:700;
+}
+.meta-grid .with-icon{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+@media (max-width: 520px){
+  .meta-grid{ grid-template-columns: 130px 1fr; }
+}
+
+/* Ingredient rows (unchanged) */
+.ingredient-row{
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .55rem .7rem;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: #FAFCFF;
+}
+.ingredient-left{
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-weight: 700;
+  color: #111827;
+}
+.ingredient-name{ font-weight: 700; }
+.ingredient-qty{
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Instructions list (unchanged) */
+.instructions-list{
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.instructions-list li{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #FAFCFF;
+  color:#111827;
+  line-height: 1.5;
+}
+.instructions-list li > div:first-child{
+  width:34px; height:34px; border-radius:999px;
+  background:#4F46E5; color:#fff; font-weight:700;
+  display:grid; place-items:center; flex-shrink:0;
+}
